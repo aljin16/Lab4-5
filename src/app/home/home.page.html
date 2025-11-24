@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>
-      Blank
+      Mobile App Labs
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,12 +9,87 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">ITWS07 - Sir Gel Labs 4 and 5</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="home-container">
+    <!-- Welcome Card -->
+    <ion-card class="welcome-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="school"></ion-icon>
+          Welcome to Lab Projects
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Select a lab project to explore mobile device capabilities using Ionic and Capacitor.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Lab Cards Grid -->
+    <ion-grid>
+      <ion-row>
+        <!-- Lab 4 Card -->
+        <ion-col size="12" size-md="6">
+          <ion-card class="lab-card lab4-card" button (click)="navigateToLab4()">
+            <div class="card-icon">
+              <ion-icon name="finger-print"></ion-icon>
+            </div>
+            <ion-card-header>
+              <ion-card-title>Lab 4</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <h3>Haptics Pointing Game</h3>
+              <p>Experience tactile feedback through an interactive pointing game with haptic responses.</p>
+              <ul class="features-list">
+                <li>Interactive target pointing</li>
+                <li>Multiple haptic feedback patterns</li>
+                <li>Score tracking system</li>
+                <li>Practical haptics implementation</li>
+              </ul>
+              <ion-button expand="block" color="primary" class="launch-btn">
+                Launch Lab 4
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <!-- Lab 5 Card -->
+        <ion-col size="12" size-md="6">
+          <ion-card class="lab-card lab5-card" button (click)="navigateToLab5()">
+            <div class="card-icon">
+              <ion-icon name="camera"></ion-icon>
+            </div>
+            <ion-card-header>
+              <ion-card-title>Lab 5</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <h3>Camera Integration</h3>
+              <p>Capture and manage photos using device camera with full gallery support.</p>
+              <ul class="features-list">
+                <li>Take photos with camera</li>
+                <li>Select from gallery</li>
+                <li>Photo preview & download</li>
+                <li>Persistent photo storage</li>
+              </ul>
+              <ion-button expand="block" color="secondary" class="launch-btn">
+                Launch Lab 5
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Info Card -->
+    <ion-card class="info-card">
+      <ion-card-content>
+        <p class="info-text">
+          <strong>Note:</strong> These labs demonstrate Capacitor plugins for accessing native device features. 
+          For best experience, install the APK on your Android device.
+        </p>
+      </ion-card-content>
+    </ion-card>
   </div>
 </ion-content>

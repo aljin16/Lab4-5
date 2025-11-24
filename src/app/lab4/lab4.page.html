@@ -1,0 +1,130 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lab 4 - Haptics Pointing Game</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Haptics Pointing</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="game-container">
+    <!-- Game Info Card -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <div class="stats-container">
+            <div class="stat">
+              <span class="stat-label">Score</span>
+              <span class="stat-value">{{ score }}</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Time</span>
+              <span class="stat-value" [class.warning]="timeLeft <= 5">{{ timeLeft }}s</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">
+                <ion-icon name="trophy"></ion-icon> Best
+              </span>
+              <span class="stat-value">{{ highScore }}</span>
+            </div>
+          </div>
+        </ion-card-title>
+      </ion-card-header>
+    </ion-card>
+
+    <!-- Instructions Card -->
+    @if (!gameActive && !gameOver) {
+      <ion-card class="instructions-card">
+        <ion-card-header>
+          <ion-card-title>How to Play</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ul>
+            <li>Tap the appearing targets as fast as you can</li>
+            <li>Each hit gives you 10 points</li>
+            <li>Speed bonus: +5 points in first 10 seconds</li>
+            <li>Feel the haptic feedback on each action</li>
+            <li>You have 30 seconds - Good luck!</li>
+          </ul>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Game Over Card -->
+    @if (gameOver) {
+      <ion-card class="game-over-card">
+        <ion-card-header>
+          <ion-card-title>
+            @if (score > highScore) {
+              🎉 New High Score! 🎉
+            } @else {
+              Game Over!
+            }
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="final-score">Final Score: <strong>{{ score }}</strong></p>
+          @if (score === highScore && score > 0) {
+            <p class="achievement">You set a new record!</p>
+          }
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Game Area -->
+    <div 
+      class="game-area" 
+      [class.active]="gameActive"
+      (click)="onMissedTap()"
+    >
+      @if (!gameActive) {
+        <div class="start-overlay">
+          <ion-button 
+            size="large" 
+            color="success"
+            (click)="startGame()"
+          >
+            @if (gameOver) {
+              <ion-icon slot="start" name="refresh"></ion-icon>
+              Play Again
+            } @else {
+              Start Game
+            }
+          </ion-button>
+        </div>
+      }
+
+      <!-- Targets -->
+      @for (target of targets; track target.id) {
+        @if (target.active) {
+          <div 
+            class="target"
+            [style.left.%]="target.x"
+            [style.top.%]="target.y"
+            [style.width.px]="target.size"
+            [style.height.px]="target.size"
+            (click)="onTargetHit(target); $event.stopPropagation()"
+          >
+            <div class="target-inner"></div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Haptics Info -->
+    <ion-card class="haptics-info">
+      <ion-card-content>
+        <p class="info-text">
+          <strong>Haptic Feedback:</strong> Feel different vibrations for hits, misses, and countdown!
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

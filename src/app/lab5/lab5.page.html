@@ -1,0 +1,174 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lab 5 - Camera</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Camera</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="camera-container">
+    <!-- Error Message -->
+    @if (errorMessage) {
+      <ion-card class="error-card" color="danger">
+        <ion-card-content>
+          <p>{{ errorMessage }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Photo Preview Card -->
+    <ion-card class="preview-card">
+      <ion-card-header>
+        <ion-card-title>Photo Preview</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (currentPhoto) {
+          <div class="photo-preview">
+            <ion-img [src]="currentPhoto" alt="Captured photo"></ion-img>
+            <div class="photo-actions">
+              <ion-button 
+                size="small" 
+                color="success"
+                (click)="downloadPhoto()"
+              >
+                <ion-icon slot="start" name="download"></ion-icon>
+                Download
+              </ion-button>
+            </div>
+          </div>
+        } @else {
+          <div class="no-photo">
+            <ion-icon name="camera" class="placeholder-icon"></ion-icon>
+            <p>No photo captured yet</p>
+            <p class="hint">Use the buttons below to take or select a photo</p>
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Camera Controls -->
+    <ion-card class="controls-card">
+      <ion-card-header>
+        <ion-card-title>Camera Controls</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="button-grid">
+          <ion-button 
+            expand="block" 
+            color="primary"
+            (click)="takePhoto()"
+            [disabled]="isLoading"
+          >
+            <ion-icon slot="start" name="camera"></ion-icon>
+            Take Photo
+          </ion-button>
+
+          <ion-button 
+            expand="block" 
+            color="secondary"
+            (click)="selectFromGallery()"
+            [disabled]="isLoading"
+          >
+            <ion-icon slot="start" name="images"></ion-icon>
+            Select from Gallery
+          </ion-button>
+
+          <ion-button 
+            expand="block" 
+            color="tertiary"
+            (click)="promptPhotoSource()"
+            [disabled]="isLoading"
+          >
+            <ion-icon slot="start" name="camera"></ion-icon>
+            Prompt Source
+          </ion-button>
+        </div>
+
+        @if (isLoading) {
+          <div class="loading-indicator">
+            <p>Loading camera...</p>
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Photo Gallery -->
+    @if (photoGallery.length > 0) {
+      <ion-card class="gallery-card">
+        <ion-card-header>
+          <div class="gallery-header">
+            <ion-card-title>Photo Gallery ({{ photoGallery.length }})</ion-card-title>
+            <ion-button 
+              size="small" 
+              color="danger" 
+              fill="outline"
+              (click)="clearGallery()"
+            >
+              <ion-icon slot="start" name="trash"></ion-icon>
+              Clear All
+            </ion-button>
+          </div>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              @for (photo of photoGallery; track photo.id) {
+                <ion-col size="6" size-md="4" size-lg="3">
+                  <div 
+                    class="gallery-item"
+                    (click)="viewPhoto(photo)"
+                  >
+                    <ion-img [src]="photo.dataUrl" [alt]="'Photo ' + photo.id"></ion-img>
+                    <div class="gallery-item-overlay">
+                      <span class="timestamp">{{ formatDate(photo.timestamp) }}</span>
+                      <ion-button
+                        size="small"
+                        color="danger"
+                        fill="solid"
+                        class="delete-btn"
+                        (click)="deletePhoto(photo.id, $event)"
+                      >
+                        <ion-icon name="trash"></ion-icon>
+                      </ion-button>
+                    </div>
+                  </div>
+                </ion-col>
+              }
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Instructions -->
+    <ion-card class="instructions-card">
+      <ion-card-header>
+        <ion-card-title>Instructions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ul>
+          <li><strong>Take Photo:</strong> Opens camera to capture new photo</li>
+          <li><strong>Select from Gallery:</strong> Choose existing photo from device</li>
+          <li><strong>Prompt Source:</strong> Let user choose between camera or gallery</li>
+          <li>Photos are saved locally and persist between sessions</li>
+          <li>Click on gallery thumbnails to view them in preview</li>
+        </ul>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Floating Action Button -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" (click)="takePhoto()">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
